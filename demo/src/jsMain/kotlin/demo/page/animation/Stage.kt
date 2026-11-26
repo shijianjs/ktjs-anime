@@ -5,11 +5,11 @@ import io.github.shijianjs.ktjs.demo.style.Palette
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.webcomponent.CustomElementAdapter
+import io.github.shijianjs.ktjs.vaadin.lumostyles.LumoCustomProperties
 import web.cssom.AlignItems
 import web.cssom.Border
 import web.cssom.ClassName
 import web.cssom.Color
-import web.cssom.CustomPropertyName
 import web.cssom.Display
 import web.cssom.LineStyle
 import web.cssom.Overflow
@@ -23,7 +23,7 @@ import web.html.HTMLElement
 internal fun HTMLElement.target(): Target = Target(this)
 
 /** The accent the animated nodes are painted with; Lumo's success colour keeps it on-theme. */
-internal val ACCENT: Color = `var`(CustomPropertyName<Color>("--lumo-success-color"), Color("rgb(47, 158, 68)"))
+internal val ACCENT: Color = `var`(LumoCustomProperties.SUCCESS_COLOR, Color("rgb(47, 158, 68)"))
 
 /**
  * `<anime-stage>`: the dashed board the animated nodes move inside.
