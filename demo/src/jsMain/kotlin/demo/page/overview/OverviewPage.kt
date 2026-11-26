@@ -9,7 +9,7 @@ import io.github.shijianjs.ktjs.demo.i18n.texts
 import io.github.shijianjs.ktjs.demo.page.Blocks.anchor
 import io.github.shijianjs.ktjs.demo.page.Blocks.codeText
 import io.github.shijianjs.ktjs.demo.page.Blocks.paragraph
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.element.unaryPlus
@@ -45,8 +45,8 @@ internal class OverviewPage : DemoPage() {
         texts.bind(coordinates.heading, { it.coordinatesHeading })
         texts.bind(coordinates.hint, { it.coordinatesNote })
         coordinates.body.append(
-            row(codeText("implementation(\"io.github.shijianjs:ktjs-anime:4.5.0-kt.1\")")),
-            row(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink })),
+            Row.NAME { add(codeText("implementation(\"io.github.shijianjs:ktjs-anime:4.5.0-kt.1\")")) },
+            Row.NAME { add(texts.bind(anchor("", SOURCE_URL, external = true), { it.sourceLink })) },
         )
 
         val next = SectionBlock.NAME { show() }

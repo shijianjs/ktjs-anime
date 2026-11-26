@@ -16,7 +16,7 @@ import io.github.shijianjs.ktjs.demo.i18n.Lang
 import io.github.shijianjs.ktjs.demo.i18n.Langs
 import io.github.shijianjs.ktjs.demo.i18n.Translations
 import io.github.shijianjs.ktjs.demo.i18n.texts
-import io.github.shijianjs.ktjs.demo.page.Blocks.row
+import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
@@ -87,12 +87,12 @@ internal class AnimationPage : DemoPage() {
         val timelineSection = SectionBlock.NAME { show() }
         texts.bind(timelineSection.heading, { it.timelineHeading })
         texts.bind(timelineSection.hint, { it.timelineHint })
-        timelineSection.body.append(row(timelinePlay, timelineReset), timelineStage)
+        timelineSection.body.append(Row.NAME { add(timelinePlay, timelineReset) }, timelineStage)
 
         val easingSection = SectionBlock.NAME { show() }
         texts.bind(easingSection.heading, { it.easingHeading })
         texts.bind(easingSection.hint, { it.easingHint })
-        easingSection.body.append(row(easingLabel, easingSelect, easingPlay), easingStage)
+        easingSection.body.append(Row.NAME { add(easingLabel, easingSelect, easingPlay) }, easingStage)
 
         attachDot()
 
