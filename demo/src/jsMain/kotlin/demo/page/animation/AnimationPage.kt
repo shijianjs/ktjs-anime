@@ -116,13 +116,15 @@ internal class AnimationPage : DemoPage() {
 
     private fun resetBoxes() {
         boxes.forEach { each ->
-            each.style.setProperty("transform", "")
+            each.style.removeProperty("transform")
+            // `opacity` has no numeric type in the CSS vocabulary (`Opacity` is keywords only), so the
+            // reset stays a declaration.
             each.style.setProperty("opacity", "1")
         }
     }
 
     private fun playDot() {
-        dotElement.style.setProperty("transform", "")
+        dotElement.style.removeProperty("transform")
         animate(
             TargetsParam(dotElement.target()),
             animationParams {
