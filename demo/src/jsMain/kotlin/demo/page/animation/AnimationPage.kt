@@ -1,6 +1,5 @@
 package demo.page.animation
 
-import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.anime.animate
 import io.github.shijianjs.ktjs.anime.animationParams
 import io.github.shijianjs.ktjs.anime.core.EasingParam
@@ -11,15 +10,14 @@ import io.github.shijianjs.ktjs.anime.core.property
 import io.github.shijianjs.ktjs.anime.core.tweenKeyValue
 import io.github.shijianjs.ktjs.anime.createTimeline
 import io.github.shijianjs.ktjs.anime.timelineParams
-import io.github.shijianjs.ktjs.demo.i18n.Binder
-import io.github.shijianjs.ktjs.demo.i18n.Lang
-import io.github.shijianjs.ktjs.demo.i18n.Langs
-import io.github.shijianjs.ktjs.demo.i18n.Translations
-import io.github.shijianjs.ktjs.demo.i18n.texts
+import io.github.shijianjs.ktjs.demo.page.DemoPage
 import io.github.shijianjs.ktjs.demo.page.Row
 import io.github.shijianjs.ktjs.demo.page.SectionBlock
 import io.github.shijianjs.ktjs.dom.element.inlineStyle
 import io.github.shijianjs.ktjs.dom.element.invoke
+import io.github.shijianjs.ktjs.dom.i18n.Langs
+import io.github.shijianjs.ktjs.dom.i18n.Translations
+import io.github.shijianjs.ktjs.dom.i18n.invoke
 import io.github.shijianjs.ktjs.vaadin.button.createButton
 import web.cssom.number
 import web.dom.clickEvent
@@ -35,8 +33,6 @@ import web.html.HtmlTagName
  * running or finished animation keeps its position while the copy changes.
  */
 internal class AnimationPage : DemoPage() {
-
-    private val texts = Binder(animationTexts)
 
     private val boxes: List<Box> = (1..5).map { index -> Box.NAME { show(index) } }
 
@@ -79,19 +75,19 @@ internal class AnimationPage : DemoPage() {
     }
 
     init {
-        texts.bind(timelinePlay, { it.play })
-        texts.bind(timelineReset, { it.reset })
-        texts.bind(easingPlay, { it.play })
-        texts.bind(easingLabel) { it.easingLabel + ": " }
+        animationTexts.bind(timelinePlay) { textContent = it.play }
+        animationTexts.bind(timelineReset) { textContent = it.reset }
+        animationTexts.bind(easingPlay) { textContent = it.play }
+        animationTexts.bind(easingLabel) { it.easingLabel + ": " }
 
         val timelineSection = SectionBlock.NAME { show() }
-        texts.bind(timelineSection.heading, { it.timelineHeading })
-        texts.bind(timelineSection.hint, { it.timelineHint })
+        animationTexts.bind(timelineSection.heading) { textContent = it.timelineHeading }
+        animationTexts.bind(timelineSection.hint) { textContent = it.timelineHint }
         timelineSection.body.append(Row.NAME { add(timelinePlay, timelineReset) }, timelineStage)
 
         val easingSection = SectionBlock.NAME { show() }
-        texts.bind(easingSection.heading, { it.easingHeading })
-        texts.bind(easingSection.hint, { it.easingHint })
+        animationTexts.bind(easingSection.heading) { textContent = it.easingHeading }
+        animationTexts.bind(easingSection.hint) { textContent = it.easingHint }
         easingSection.body.append(Row.NAME { add(easingLabel, easingSelect, easingPlay) }, easingStage)
 
         attachDot()
@@ -109,6 +105,11 @@ internal class AnimationPage : DemoPage() {
         easingPlay.clickEvent.addHandler { playDot() }
         // A native `<select>`: the value it reports is exactly the `ease` name anime takes.
         easingSelect.onChange { playDot() }
+        animationTexts {
+            val copy = it
+            setTitle(copy.title)
+            setSummary(copy.summary)
+        }
     }
 
     /** The dot sits on the stage from the first paint; playing only restarts its position. */
@@ -135,16 +136,10 @@ internal class AnimationPage : DemoPage() {
         )
     }
 
-    override fun applyTranslation(lang: Lang) {
-        val current = animationTexts[lang]
-        setTitle(current.title)
-        setSummary(current.summary)
-        texts.apply(lang)
-    }
-
     companion object : AnimationPageDefaultReference() {
 
         private val animationEnglish: AnimationTexts = AnimationTexts(
+            i18nLang = Langs.EN,
             title = "Animation",
             summary = "Two real anime.js animations created through the Kotlin/JS wrapper: a timeline with " +
                 "staggered children, and one tween whose easing comes from the picker.",
@@ -157,6 +152,7 @@ internal class AnimationPage : DemoPage() {
             easingLabel = "Easing",
         )
         private val animationChinese: AnimationTexts = AnimationTexts(
+            i18nLang = Langs.ZH_HANS,
             title = "动画",
             summary = "两条通过 Kotlin/JS wrapper 创建的真实 anime.js 动画：一条带错开子项的时间线，" +
                 "以及一条缓动取自下拉框的补间。",
@@ -168,10 +164,7 @@ internal class AnimationPage : DemoPage() {
             reset = "重置",
             easingLabel = "缓动",
         )
-        private val animationTexts: Translations<AnimationTexts> = texts(
-            Langs.EN to animationEnglish,
-            Langs.ZH_HANS to animationChinese,
-        )
+        private val animationTexts: Translations<AnimationTexts> = Translations(animationEnglish, animationChinese)
         /** The easing names the demo offers; all of them ship with `animejs`. */
         private val EASINGS: List<String> = listOf("outQuad", "outCubic", "outExpo", "outBounce", "outElastic")
     }
