@@ -32,7 +32,7 @@ internal class OverviewPage : DemoPage() {
         overviewTexts.bind(purpose.heading) { textContent = it.purposeHeading }
 
         val bullets = HtmlTagName.ul {
-            List(4) { index -> overviewTexts.bind(+HtmlTagName.li()) { it.bullets.getOrNull(index).orEmpty() } }
+            List(4) { index -> overviewTexts.bind(+HtmlTagName.li()) { textContent = it.bullets.getOrNull(index).orEmpty() } }
         }
         purpose.body.append(overviewTexts.bind(HtmlTagName.p()) { textContent = it.body }, bullets)
 

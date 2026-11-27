@@ -78,7 +78,7 @@ internal class AnimationPage : DemoPage() {
         animationTexts.bind(timelinePlay) { textContent = it.play }
         animationTexts.bind(timelineReset) { textContent = it.reset }
         animationTexts.bind(easingPlay) { textContent = it.play }
-        animationTexts.bind(easingLabel) { it.easingLabel + ": " }
+        animationTexts.bind(easingLabel) { textContent = it.easingLabel + ": " }
 
         val timelineSection = SectionBlock.NAME { show() }
         animationTexts.bind(timelineSection.heading) { textContent = it.timelineHeading }
