@@ -18,12 +18,12 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
-import io.github.shijianjs.ktjs.vaadin.button.createButton
 import web.cssom.number
 import web.dom.clickEvent
 import web.events.addHandler
 import web.html.HTMLElement
 import web.html.HtmlTagName
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 /**
  * The animation page: both examples on one page, because they are one story — the timeline builds
@@ -42,11 +42,11 @@ internal class AnimationPage : DemoPage() {
 
     private val dotElement: Dot = Dot.NAME()
 
-    private val timelinePlay = createButton()
+    private val timelinePlay = VaadinTagName.button()
 
-    private val timelineReset = createButton()
+    private val timelineReset = VaadinTagName.button()
 
-    private val easingPlay = createButton()
+    private val easingPlay = VaadinTagName.button()
 
     private val easingLabel: HTMLElement = HtmlTagName.label {}
 
