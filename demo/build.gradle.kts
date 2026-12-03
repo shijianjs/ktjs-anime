@@ -1,5 +1,6 @@
 // Referenced with imports rather than fully qualified names: inside a Gradle script `java` is the
 // JavaPluginExtension accessor, so `java.awt.…` does not resolve.
+import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 
@@ -82,16 +83,24 @@ kotlin {
 
         // Custom elements need a class: at the default ES5 target Kotlin emits
         // `function X() { HTMLElement.call(this) }`, and a DOM constructor may only be invoked with
-        // `new` — the tag never upgrades. The demo shell is a custom element, so ES2015 is required;
+        // `new` — the tag never upgrades. The demo shell is a custom element, so ES2020 is required;
         // the opt-in is the same one the demo kit compiles with, for `JsAny` interop it exposes.
         compilerOptions {
-            target = "es2015"
+            target = "es2020"
             optIn.add("kotlin.js.ExperimentalWasmJsInterop")
         }
 
         // The demo is a standalone page, so the JS target needs an executable webpack bundle.
         binaries.executable()
-        browser()
+        browser {
+            // The demo's own tests are the JVM e2e suite; the JS target still needs a browser
+            // environment. The Playwright runner replaces Karma, whose git dependency no longer
+            // installs under npm 11.
+            @OptIn(ExperimentalJsTestDsl::class)
+            test {
+                chromium()
+            }
+        }
     }
 
     // The JVM target carries only the Playwright end-to-end suite in `src/jvmTest`; the demo itself

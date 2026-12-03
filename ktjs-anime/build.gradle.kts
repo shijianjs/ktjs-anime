@@ -22,9 +22,9 @@ kotlin {
         useEsModules()
 
         compilerOptions {
-            // ES2015 is the first target whose output can express a real class, which custom
-            // elements need. Kotlin/JS accepts es5/es2015 only (es2020 fails).
-            target = "es2015"
+            // ES2020 is the oldest target that both emits real classes (which custom elements need)
+            // and is not the ES5 fallback. Kotlin 2.5 added it; es5/ES2020 remain the other values.
+            target = "es2020"
         }
 
         // The wrapped package is a custom element: it needs a DOM, so the tests run in Chromium
@@ -53,7 +53,7 @@ kotlin {
 
     sourceSets {
         jsMain.dependencies {
-            implementation(npm("animejs", upstreamVersion))
+            npm("animejs", upstreamVersion)
 
             // The public surface exposes kotlin-browser types (`HTMLElement`, `TagName`), so this is
             // `api`: a consumer compiles against them through this module.
