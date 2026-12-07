@@ -1,8 +1,4 @@
-// Referenced with imports rather than fully qualified names: inside a Gradle script `java` is the
-// JavaPluginExtension accessor, so `java.awt.…` does not resolve.
 import org.jetbrains.kotlin.gradle.ExperimentalJsTestDsl
-import java.awt.RenderingHints
-import java.awt.image.BufferedImage
 
 plugins {
     kotlin("multiplatform")
@@ -44,36 +40,18 @@ val copyLumoStyles = tasks.register<Copy>("copyLumoStyles") {
 // The brand image lives with the site's static files and is copied in here, so the demo and the
 // documentation cannot drift apart. `srcDir(task)` only contributes the directory, not the
 // dependency, hence the explicit wiring below.
+val brandTarget = layout.buildDirectory.dir("generated/brand")
+
 val brandAssets = tasks.register<Copy>("brandAssets") {
     from(rootProject.file("docs/src/jsMain/resources/static/img")) {
-        // Keep the same `img/` layout the site uses, so both pages reference `img/<logo>.png`.
+        // Keep the same `img/` layout the site uses, so both pages reference `img/<logo>.svg`.
         into("img")
     }
-    into(layout.buildDirectory.dir("generated/brand"))
-}
-
-// The navbar draws the mark at 28px, so the 1254px original is scaled down instead of shipped.
-val logoPixels = 128
-
-val scaleLogo = tasks.register("scaleLogo") {
-    description = "Scales the repository logo down into the demo resources."
-    val source = rootProject.file("docs/src/jsMain/resources/static/img/ktjs-anime-logo.png")
-    val outputDir = layout.buildDirectory.dir("generated/logo")
-    inputs.file(source)
-    outputs.dir(outputDir)
-    doLast {
-        val target = outputDir.get().asFile.resolve("img/ktjs-anime-logo.png")
-        target.parentFile.mkdirs()
-        val original = javax.imageio.ImageIO.read(source)
-        val scaled = BufferedImage(logoPixels, logoPixels, BufferedImage.TYPE_INT_ARGB)
-        val graphics = scaled.createGraphics()
-        graphics.setRenderingHint(
-            RenderingHints.KEY_INTERPOLATION,
-            RenderingHints.VALUE_INTERPOLATION_BILINEAR,
-        )
-        graphics.drawImage(original, 0, 0, logoPixels, logoPixels, null)
-        graphics.dispose()
-        javax.imageio.ImageIO.write(scaled, "png", target)
+    into(brandTarget)
+    // A copy task leaves behind what the source no longer has, so a renamed brand asset would
+    // survive in the demo's resources and ship on Pages.
+    doFirst {
+        brandTarget.get().asFile.deleteRecursively()
     }
 }
 
@@ -110,7 +88,7 @@ kotlin {
     sourceSets {
         jsMain {
             resources.srcDir(copyLumoStyles)
-            resources.srcDir(scaleLogo)
+            resources.srcDir(brandAssets)
         }
         jsMain.dependencies {
             implementation(libs.kotlin.browser)
