@@ -1,144 +1,294 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" role="img" aria-label="ktjs-anime logo">
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 1024 1024" version="1.1" id="svg40" xmlns:svg="http://www.w3.org/2000/svg" role="img" aria-label="ktjs-anime logo">
   <title>ktjs-anime logo</title>
-  <defs>
-    <linearGradient id="upright-ribbon" x1="132" y1="192" x2="284" y2="784" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#06e8f2"/>
-      <stop offset=".3" stop-color="#009cff"/>
-      <stop offset=".67" stop-color="#0736ff"/>
-      <stop offset="1" stop-color="#2900d8"/>
+  <defs
+     id="defs27">
+    <linearGradient
+       id="ribbon-shading"
+       x1="461"
+       y1="236"
+       x2="604"
+       y2="809"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#2b5fc7"
+         id="stop1" />
+      <stop
+         offset="48%"
+         stop-color="#123fa6"
+         id="stop2" />
+      <stop
+         offset="100%"
+         stop-color="#103fa9"
+         id="stop3" />
     </linearGradient>
-    <linearGradient id="upright-edge" x1="104" y1="224" x2="304" y2="716" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#d0ffff"/>
-      <stop offset=".42" stop-color="#56e9ff"/>
-      <stop offset="1" stop-color="#4033ff"/>
+    <linearGradient
+       id="upper-fold-shading"
+       x1="370"
+       y1="287"
+       x2="569"
+       y2="478"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#2d64d7"
+         id="stop4" />
+      <stop
+         offset="100%"
+         stop-color="#1d5bd0"
+         id="stop5" />
     </linearGradient>
-    <linearGradient id="ribbon-body" x1="440" y1="248" x2="836" y2="832" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0066f1"/>
-      <stop offset=".3" stop-color="#0030d9"/>
-      <stop offset=".65" stop-color="#0923e7"/>
-      <stop offset="1" stop-color="#6d0cff"/>
+    <linearGradient
+       id="lower-fold-shading"
+       x1="148"
+       y1="690"
+       x2="310"
+       y2="785"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#0c32a0"
+         id="stop6" />
+      <stop
+         offset="100%"
+         stop-color="#1d5cd0"
+         id="stop7" />
     </linearGradient>
-    <linearGradient id="upper-ribbon" x1="224" y1="640" x2="576" y2="156" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a32cff"/>
-      <stop offset=".32" stop-color="#d43df8"/>
-      <stop offset=".65" stop-color="#ff65c3"/>
-      <stop offset="1" stop-color="#ffe500"/>
+    <linearGradient
+       id="ribbon-face-shading"
+       x1="176"
+       y1="427"
+       x2="626"
+       y2="655"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#009ff8"
+         id="stop8" />
+      <stop
+         offset="48%"
+         stop-color="#0bc9ee"
+         id="stop9" />
+      <stop
+         offset="100%"
+         stop-color="#00d8ed"
+         id="stop10" />
     </linearGradient>
-    <linearGradient id="ribbon-edge" x1="104" y1="600" x2="660" y2="188" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a83cff"/>
-      <stop offset=".5" stop-color="#ff8adc"/>
-      <stop offset="1" stop-color="#ffc900"/>
+    <linearGradient
+       id="crossing-edge-shading"
+       x1="112"
+       y1="740"
+       x2="658"
+       y2="282"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#b65ae5"
+         id="stop11" />
+      <stop
+         offset="35%"
+         stop-color="#d76bde"
+         id="stop12" />
+      <stop
+         offset="70%"
+         stop-color="#ff6bb8"
+         id="stop13" />
+      <stop
+         offset="100%"
+         stop-color="#ffbd00"
+         id="stop14" />
     </linearGradient>
-    <linearGradient id="film-surface" x1="524" y1="276" x2="828" y2="772" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6edcff"/>
-      <stop offset=".35" stop-color="#8ae8ff"/>
-      <stop offset=".7" stop-color="#4aabff"/>
-      <stop offset="1" stop-color="#8b8dff"/>
+    <linearGradient
+       id="crossing-face-shading"
+       x1="242"
+       y1="721"
+       x2="617"
+       y2="299"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#007fff"
+         id="stop15" />
+      <stop
+         offset="100%"
+         stop-color="#ffc400"
+         id="stop16" />
     </linearGradient>
-    <linearGradient id="film-light" x1="620" y1="336" x2="760" y2="516" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#b3f6ff"/>
-      <stop offset="1" stop-color="#75d9ff"/>
+    <linearGradient
+       id="frame-shading"
+       x1="634"
+       y1="592"
+       x2="934"
+       y2="805"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#2855d2"
+         id="stop17" />
+      <stop
+         offset="52%"
+         stop-color="#1c4fd0"
+         id="stop18" />
+      <stop
+         offset="100%"
+         stop-color="#6c3ce1"
+         id="stop19" />
     </linearGradient>
-    <linearGradient id="play-fill" x1="680" y1="408" x2="816" y2="688" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f5ffff"/>
-      <stop offset=".4" stop-color="#e5f8ff"/>
-      <stop offset=".73" stop-color="#c2d4ff"/>
-      <stop offset="1" stop-color="#a09aff"/>
+    <linearGradient
+       id="frame-fold-shading"
+       x1="660"
+       y1="660"
+       x2="916"
+       y2="827"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#1b2c9d"
+         id="stop20" />
+      <stop
+         offset="100%"
+         stop-color="#7137e4"
+         id="stop21" />
     </linearGradient>
-    <linearGradient id="play-rim" x1="640" y1="396" x2="872" y2="680" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#a4eaff"/>
-      <stop offset="1" stop-color="#8b76ff"/>
+    <linearGradient
+       id="inner-facet-shading"
+       x1="830"
+       y1="397"
+       x2="935"
+       y2="470"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#80b8f2"
+         id="stop22" />
+      <stop
+         offset="100%"
+         stop-color="#4d8aee"
+         id="stop23" />
     </linearGradient>
-    <linearGradient id="play-crown" x1="824" y1="84" x2="824" y2="236" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fffba0"/>
-      <stop offset=".5" stop-color="#ffdf36"/>
-      <stop offset="1" stop-color="#ff8d00"/>
+    <linearGradient
+       id="end-cap-shading"
+       x1="891"
+       y1="726"
+       x2="934"
+       y2="800"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#9bbef7"
+         id="stop24" />
+      <stop
+         offset="100%"
+         stop-color="#a5a5f1"
+         id="stop25" />
     </linearGradient>
-    <linearGradient id="star-glow" x1="888" y1="212" x2="932" y2="264" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffb0ff"/>
-      <stop offset="1" stop-color="#a32bff"/>
+    <linearGradient
+       id="play-shading"
+       x1="638"
+       y1="444"
+       x2="910"
+       y2="601"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         offset="0"
+         stop-color="#e7eaf3"
+         id="stop26" />
+      <stop
+         offset="100%"
+         stop-color="#e7eaf3"
+         id="stop27" />
     </linearGradient>
-    <linearGradient id="back-star-glow" x1="32" y1="232" x2="80" y2="280" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#ffb5f7"/>
-      <stop offset="1" stop-color="#a329ff"/>
-    </linearGradient>
-    <linearGradient id="lower-ribbon" x1="216" y1="604" x2="592" y2="848" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0032d8"/>
-      <stop offset=".3" stop-color="#007cff"/>
-      <stop offset=".72" stop-color="#00d5f5"/>
-      <stop offset="1" stop-color="#00e8e8"/>
-    </linearGradient>
-    <linearGradient id="lower-edge" x1="172" y1="676" x2="640" y2="844" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#0c22d8"/>
-      <stop offset="1" stop-color="#0085ff"/>
-    </linearGradient>
-    <path id="sprocket-slot" d="M0 0H28L20 36H-8Z"/>
   </defs>
-
-
-
-  <g id="upright-ribbon">
-    <path d="M100 540V300C100 224 148 174 224 174H260C316 174 352 208 352 264V404L320 780H180C124 780 100 752 100 696Z" fill="url(#upright-ribbon)" stroke="url(#upright-edge)" stroke-width="5"/>
-    <path d="M108 520V300C108 228 152 182 224 182H260C308 182 340 212 344 256 336 212 304 188 260 188H224C156 188 116 232 116 300V516Z" fill="#b8ffff" opacity=".55"/>
+  <g
+     id="twisting-ribbon">
+    <path
+       fill="url(#ribbon-shading)"
+       d="M352 251C449 234 556 227 658 237 752 247 845 272 901 306 940 328 960 361 957 401 955 442 935 506 922 559 918 577 911 594 914 602 917 611 937 618 948 634 961 650 960 667 955 691 946 742 926 804 900 847 889 866 878 878 864 877 851 877 842 869 832 857 787 806 735 766 689 742 648 746 601 752 557 743 472 725 391 659 352 580 337 550 336 521 352 490Z"
+       id="path27" />
   </g>
-
-  <g id="film-ribbon">
-    <path d="M348 248C496 224 660 220 808 260 876 276 932 304 952 352 968 388 956 440 940 488L908 600 940 620C964 636 968 660 956 696L912 824C900 856 880 884 860 876 844 872 828 856 808 836L696 724 544 760 332 780 180 780C136 780 108 760 100 724 88 684 100 632 120 584L348 248Z" fill="url(#ribbon-body)" stroke="#183aff" stroke-width="5"/>
-    <path d="M356 252C512 228 676 232 816 268 880 284 928 312 944 352 952 372 956 392 948 420 952 376 932 340 892 316 832 276 732 256 640 248 536 240 444 244 356 260Z" fill="#5cddff" opacity=".85"/>
-    <path d="M944 416C936 484 908 560 896 604L932 628C952 640 960 660 948 696L904 824C892 856 876 872 860 868 844 864 828 848 808 828L700 716 692 724 808 840C836 868 852 884 868 876 888 868 904 844 916 812L960 688C972 652 956 628 928 612L908 600 944 472Z" fill="#a02aff" opacity=".6"/>
+  <g
+     id="upper-ribbon-fold">
+    <path
+       fill="url(#upper-fold-shading)"
+       d="M352 251C448 234 556 227 658 237 752 247 845 272 901 306 930 329 946 360 943 392 941 414 935 431 929 442 891 482 825 510 756 532 673 557 578 557 454 541 415 534 381 510 352 490Z"
+       id="path28" />
   </g>
-
-  <g id="film-frames" fill="url(#film-surface)" stroke="#78c6ff" stroke-width="4">
-    <path d="M608 316C676 320 756 332 820 356 832 360 832 368 828 380L788 504C784 516 776 520 764 516L548 496C536 496 532 488 540 476L596 328C600 320 600 316 608 316Z"/>
-    <path d="M880 388C904 404 920 416 928 432 932 440 928 448 924 456L896 524C892 532 884 532 876 528L828 504C820 500 820 492 824 484L860 396C864 384 872 384 880 388Z"/>
-    <path d="M436 512 476 520 464 552 428 548C416 548 416 540 420 532L428 516C428 512 432 512 436 512Z"/>
-    <path d="M512 524 544 532C548 532 548 536 548 540L536 564C536 568 532 568 528 568L500 560C496 560 496 556 496 552L504 528C504 524 508 524 512 524Z"/>
-    <path d="M592 544 620 552C624 552 624 556 624 560L612 584C612 588 608 588 604 588L580 580C576 580 576 576 576 572L584 548C584 544 588 544 592 544Z"/>
+  <g
+     id="lower-ribbon-fold">
+    <path
+       fill="url(#lower-fold-shading)"
+       d="M 177.66337,649.86139 330,791 H 212 c -42,0 -80.60396,-14.53465 -90.60396,-39.53465 -12,-26 4.75247,-51.26733 26.75247,-69.26733 z"
+       id="path29" />
   </g>
-
-  <g id="film-perforations" fill="#eefcff">
-    <use href="#sprocket-slot" transform="translate(704 268) rotate(13)"/>
-    <use href="#sprocket-slot" transform="translate(784 288) rotate(19)"/>
-    <use href="#sprocket-slot" transform="translate(860 316) rotate(25)"/>
-    <use href="#sprocket-slot" transform="translate(920 352) rotate(34)"/>
-    <use href="#sprocket-slot" transform="translate(440 512) rotate(13)"/>
-    <use href="#sprocket-slot" transform="translate(512 524) rotate(16)"/>
-    <use href="#sprocket-slot" transform="translate(584 544) rotate(18)"/>
-    <path d="M708 724 732 740 720 752 696 736Z"/>
-    <path d="M756 748 780 768 764 784 740 764Z"/>
-    <path d="M800 784 824 804 808 824 784 800Z"/>
-    <path d="M840 824 864 844 852 860 828 840Z"/>
+  <g
+     id="ribbon-inner-facets">
+    <path
+       fill="url(#inner-facet-shading)"
+       d="M630 316C694 321 766 336 817 357 830 362 835 371 830 385 817 424 799 462 775 492 760 510 740 522 718 531 659 537 604 516 548 503 537 500 533 492 538 481 564 429 590 375 609 332 613 321 619 315 630 316Z"
+       id="path30" />
+    <path
+       fill="url(#inner-facet-shading)"
+       d="M859 393C863 383 869 381 879 387 900 399 920 418 931 437 918 462 900 483 881 501L827 467C839 442 849 416 859 393Z"
+       id="path31" />
+    <path
+       fill="url(#frame-shading)"
+       d="M554 671C633 648 714 631 782 612 822 600 850 596 879 597 910 605 942 625 953 645 962 663 957 684 952 708 942 756 924 804 900 847 889 866 878 878 864 877 851 877 842 869 832 857 787 806 735 766 689 742 663 728 647 713 641 696 615 692 584 682 554 671Z"
+       id="path32" />
   </g>
-
-  <g id="film-surface-reflections" fill="#c4faff" opacity=".25">
-    <path d="M604 300C708 308 804 328 864 356L860 364C788 332 700 316 600 308Z"/>
-    <path d="M556 504 780 528 776 540 552 516Z"/>
-    <path d="M916 632C936 640 944 652 940 672L932 688 924 684C936 664 932 652 912 644Z"/>
+  <g
+     id="ribbon-end-cap">
+    <path
+       fill="url(#end-cap-shading)"
+       d="M929 711C932 701 937 698 944 703 947 705 949 708 950 711 940 749 927 787 911 818 907 825 900 822 893 817 885 812 881 805 885 797 903 768 918 740 929 711Z"
+       id="path33" />
   </g>
-
-  <g id="lower-diagonal-ribbon">
-    <path d="M176 660 352 500 632 752C660 776 672 804 656 828 644 848 620 852 592 852H420C384 852 360 840 332 816Z" fill="url(#lower-ribbon)" stroke="#0044ff" stroke-width="5"/>
-    <path d="M188 660 352 508 628 760C652 780 664 804 652 824 640 844 616 848 588 848H420C384 848 364 836 336 812L188 664 340 812C364 832 388 844 424 844H584C616 844 640 840 648 820 656 800 644 780 620 760L352 516Z" fill="url(#lower-edge)" opacity=".75"/>
+  <g
+     id="leading-ribbon-return">
+    <path
+       fill="url(#ribbon-face-shading)"
+       d="m 355,495 279,256 c 17,16 28,32 29,48 3,25 -20,52 -55,52 H 438 c -35,0 -62,-12 -88,-36 L 173.12871,647.32673 Z"
+       id="path34" />
   </g>
-
-  <g id="upper-diagonal-ribbon">
-    <path d="M120 516 464 188C488 168 508 168 540 168H644C676 168 688 180 676 200 672 212 660 224 644 236L148 688C128 708 116 724 124 744 128 756 140 768 156 780 108 772 76 736 76 692V600C76 564 92 540 120 516Z" fill="url(#upper-ribbon)" stroke="url(#ribbon-edge)" stroke-width="5"/>
-    <path d="M84 676V600C84 568 96 544 124 520L468 192C492 172 508 172 540 172H644C660 172 672 176 676 184 668 176 656 176 644 176H540C512 176 492 176 472 196L128 524C104 548 92 568 92 600V676C92 720 112 756 144 772 104 756 84 724 84 676Z" fill="#fff" opacity=".65"/>
+  <g
+     id="leading-ribbon-outer-face">
+    <path
+       fill="url(#ribbon-face-shading)"
+       d="M104 532V309C104 269 115 237 140 213 163 191 193 181 228 181H260C310 181 345 206 351 251 353 268 352 286 352 303L112 532V529Z"
+       id="path35" />
   </g>
-
-  <g id="play-medallion-shadow">
-    <path d="M656 404C676 388 700 392 724 408L900 512C940 536 940 576 908 604L720 724C688 748 648 740 632 708 620 688 620 664 620 636V456C620 432 636 412 656 404Z" fill="#0920b9" opacity=".5"/>
+  <g
+     id="leading-ribbon-return-face">
+    <path
+       fill="url(#ribbon-fold-shading)"
+       d="M631 654C631 676 638 699 654 715 666 726 680 718 692 710 730 685 759 663 791 641 824 619 855 602 881 589L911 607C893 617 867 631 843 648 795 682 753 711 722 739 704 734 692 727 679 719 656 705 641 686 631 654Z"
+       id="path36" />
   </g>
-
-  <g id="play-medallion">
-    <path d="M632 440C632 396 664 372 704 392L892 504C928 524 932 560 900 584L708 704C668 732 632 716 632 672Z" fill="url(#play-rim)" stroke="#a7c9ff" stroke-width="5"/>
-    <path d="M644 440C644 404 668 384 700 400L888 512C916 528 920 552 892 572L704 692C672 712 644 704 644 668Z" fill="url(#play-fill)"/>
-    <path d="M640 440C640 400 668 380 700 396L888 508C908 520 920 536 916 552 916 532 904 524 884 512L696 404C668 388 648 408 648 440V668C648 696 664 708 692 696 660 716 636 700 636 668Z" fill="#fff" opacity=".7"/>
+  <g
+     id="play-symbol">
+    <path
+       fill="url(#play-shading)"
+       d="M636 437C635 413 648 393 667 387 683 382 695 388 711 397L895 505C913 516 923 532 922 548 921 566 909 582 891 592L710 706C695 716 681 721 667 714 648 706 638 694 637 673 635 612 636 513 636 437Z"
+       id="path37" />
   </g>
-
-  <g id="sparkles">
-    <path d="M824 88C828 80 832 84 836 96 848 132 860 148 896 160 908 164 904 168 892 172 860 184 848 200 836 236 832 248 828 248 824 236 812 200 800 184 764 172 752 168 752 164 764 160 800 148 812 128 824 88Z" fill="url(#star-glow)" stroke="#ff9e00" stroke-width="3"/>
-    <path d="M828 92C824 136 804 156 768 164 804 172 820 196 828 228 828 196 812 176 780 164 812 156 828 132 828 92Z" fill="#fff" opacity=".75"/>
-    <path d="M912 204C916 196 920 204 920 212 924 228 932 232 944 236 952 240 948 244 940 248 928 252 924 260 920 272 916 280 912 276 912 268 908 256 900 252 888 248 880 244 880 240 888 236 900 232 908 224 912 204Z" fill="url(#back-star-glow)" stroke="#a33cff" stroke-width="2"/>
+  <g
+     id="upper-ornamental-sparkle">
+    <path
+       fill="#ffbd00"
+       d="M825 88C829 86 831 90 833 97 841 127 851 146 869 154 879 159 891 161 898 165 904 168 902 173 896 176 882 182 870 185 860 194 846 207 839 222 833 239 831 246 828 251 824 246 820 241 818 232 814 222 806 202 795 189 777 182 767 177 756 175 752 171 748 166 752 163 759 160 781 153 796 144 805 128 813 114 817 100 820 93 821 90 822 88 825 88Z"
+       id="path38" />
+  </g>
+  <g
+     id="lower-ornamental-sparkle">
+    <path
+       fill="#d16be4"
+       d="M911 205C915 202 917 209 919 215 922 224 925 228 932 231 939 234 946 236 947 240 949 245 942 247 935 249 926 252 922 258 919 267 917 274 914 280 910 276 906 272 904 264 901 257 897 251 891 249 883 246 877 244 874 241 877 238 880 234 888 232 894 229 902 225 905 215 907 210 908 207 909 205 911 205Z"
+       id="path39" />
+  </g>
+  <g
+     id="crossing-ribbon-edge">
+    <path
+       fill="url(#crossing-edge-shading)"
+       d="M119 516 459 195C481 176 502 166 529 167H645C665 167 678 179 680 193 683 208 673 221 658 234L150 686C135 699 126 712 126 728 125 755 143 777 176 786 142 782 116 768 99 744 84 724 80 701 80 672V602C80 565 93 541 119 516Z"
+       id="path40" />
   </g>
 </svg>
