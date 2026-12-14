@@ -1,5 +1,7 @@
 # ktjs-anime
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anime-logo.svg" width="120" alt="ktjs-anime"></p>
+
 Kotlin/JS bindings for anime.js 4 — animations, timelines, timers, easing and utils
 
 The wrapper covers the animation core of `animejs` 4: `animate`, `createTimeline`, `createTimer`, `stagger`, the `Timer`/`JSAnimation`/`Timeline` hierarchy with typed parameter objects, `anime.utils` and `anime.easings`. Optional upstream arguments become real zero-argument overloads, because anime.js destructures `{}` and would throw on `null`.

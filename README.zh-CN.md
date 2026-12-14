@@ -1,5 +1,7 @@
 # ktjs-anime
 
+<p align="center"><img src="docs/src/jsMain/resources/static/img/ktjs-anime-logo.svg" width="120" alt="ktjs-anime"></p>
+
 anime.js 4 的 Kotlin/JS 绑定 —— 动画、时间线、定时器、缓动与工具函数
 
 封装覆盖 `animejs` 4 的动画核心：`animate`、`createTimeline`、`createTimer`、`stagger`、`Timer`/`JSAnimation`/`Timeline` 层次及其带类型的参数对象、`anime.utils` 与 `anime.easings`。上游的可选参数变成真正的零参数重载 —— anime.js 默认解构 `{}`，传 `null` 会抛错。
