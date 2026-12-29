@@ -9,6 +9,9 @@ import web.cssom.Color
 import web.cssom.Display
 import web.cssom.FontWeight
 import web.cssom.JustifyContent
+import web.cssom.bold
+import web.cssom.center
+import web.cssom.flex
 import web.cssom.px
 
 /**

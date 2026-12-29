@@ -16,7 +16,12 @@ import web.cssom.Overflow
 import web.cssom.Padding
 import web.cssom.Position
 import web.cssom.`var`
+import web.cssom.dashed
+import web.cssom.flex
+import web.cssom.flexEnd
+import web.cssom.hidden
 import web.cssom.px
+import web.cssom.relative
 import web.html.HTMLElement
 
 /** Wraps a DOM element as an anime.js target. */

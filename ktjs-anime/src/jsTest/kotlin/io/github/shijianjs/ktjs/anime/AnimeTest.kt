@@ -41,7 +41,7 @@ class AnimeTest {
             )
         animation.pause()
         animation.progress = 0.5
-        val transform = element.style.transform
+        val transform = element.style.getPropertyValue("transform")
         assertTrue(transform.contains("50"), "expected half of the travel, got '$transform'")
         animation.revert()
     }
@@ -74,7 +74,7 @@ class AnimeTest {
         )
         timeline.pause()
         timeline.progress = 0.5
-        assertTrue(first.style.transform.contains("100"), "first child should be finished at 50%")
+        assertTrue(first.style.getPropertyValue("transform").contains("100"), "first child should be finished at 50%")
         assertEquals(1000.0, timeline.duration)
         timeline.revert()
     }
@@ -141,7 +141,7 @@ class AnimeTest {
             )
         animation.pause()
         animation.progress = 1.0
-        assertEquals(0.8, element.style.opacity.toDouble())
+        assertEquals(0.8, element.style.getPropertyValue("opacity").toDouble())
         animation.revert()
     }
 }
