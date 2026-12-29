@@ -15,7 +15,7 @@ import web.cssom.LineStyle
 import web.cssom.Overflow
 import web.cssom.Padding
 import web.cssom.Position
-import web.cssom.`var`
+import web.cssom.functions.`var`
 import web.cssom.dashed
 import web.cssom.flex
 import web.cssom.flexEnd
