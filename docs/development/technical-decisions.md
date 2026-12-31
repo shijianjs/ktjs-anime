@@ -1,11 +1,11 @@
 # Technical decisions
 
-Decisions taken while wrapping `animejs` 4.5.0. Each one is either forced by the upstream
+Decisions taken while wrapping `animejs` 5.1.0. Each one is either forced by the upstream
 declarations or by a Kotlin/JS limitation; none of them is incidental.
 
 ## 1. The module is bound as one namespace object, not as named imports
 
-anime.js 4 has named exports and no default export. Kotlin/JS compiles an `@JsModule` + `@JsName`
+anime.js 5 has named exports and no default export. Kotlin/JS compiles an `@JsModule` + `@JsName`
 *declaration* into a **default** import (`import x from 'animejs'`), which webpack rejects with
 `export 'default' … was not found`. An `@JsModule` external *object* becomes a namespace import
 (`import * as animejs from 'animejs'`), so every entry point lives on `AnimeNamespace` and the
@@ -87,6 +87,6 @@ a local build resolves. Adding an npm dependency therefore requires
 ## 12. Localised documentation lives directly under `current/`
 
 Docusaurus resolves a translated doc by its **doc id**, so
-`i18n/zh-Hans/docusaurus-plugin-content-docs/current/guide/api-overview.md` is the only correct
-location for `guide/api-overview`. An extra `docs/` segment silently falls back to the English
+`i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
+location for `user-guide/api-overview`. An extra `docs/` segment silently falls back to the English
 document, which is why the docs generator strips it.

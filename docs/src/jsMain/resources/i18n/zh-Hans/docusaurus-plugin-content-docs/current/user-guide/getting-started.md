@@ -15,9 +15,9 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("io.github.shijianjs:ktjs-anime:4.5.0-kt.1")
+            implementation("io.github.shijianjs:ktjs-anime:5.1.0-kt.1")
             // `kotlin-browser` 的 `web.*` 类型出现在公开 API 里，所以消费方要能编译到它们。
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
         }
     }
 }
@@ -27,7 +27,7 @@ kotlin {
 
 ## 注册插件
 
-anime.js 4 没有插件注册表：一切都是 `animejs` 模块的具名导出。Kotlin/JS 不能直接绑定具名导出，所以 wrapper 把模块声明成一个 external object（`AnimeNamespace`），公开函数（`animate`、`createTimeline` 等）转发给它。因此导入 `io.github.shijianjs.ktjs.anime.animate` 就够了 —— 没有需要注册的东西。
+anime.js 5 没有插件注册表：一切都是 `animejs` 模块的具名导出。Kotlin/JS 不能直接绑定具名导出，所以 wrapper 把模块声明成一个 external object（`AnimeNamespace`），公开函数（`animate`、`createTimeline` 等）转发给它。因此导入 `io.github.shijianjs.ktjs.anime.animate` 就够了 —— 没有需要注册的东西。
 
 ```mermaid
 flowchart LR
@@ -64,11 +64,4 @@ fun slideIn(element: web.dom.Element) {
 被动画的属性用 `property(name, value)` 设置 —— 上游 `AnimationParams` 是索引签名；所有固定选项
 （`duration`、`ease`、`loop`、回调等）都是同一对象上的带类型字段。
 
-## 构建与测试
-
-```bash
-./gradlew build                     # 编译、Detekt、浏览器测试
-./gradlew :ktjs-anime:jsBrowserTest     # 只跑 wrapper 的浏览器测试
-./gradlew :docs:docusaurusStart     # 文档开发服务器
-./gradlew pagesSite                 # 文档在 /，演示在 /demo/，Dokka 在 /api/
-```
+仓库的构建、测试与锁文件刷新见[开发快速开始](../development/quick-start.md)。

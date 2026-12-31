@@ -17,7 +17,7 @@ The wrapper and its documentation are MIT — see `LICENSE` at the repository ro
 > Copyright (c) 2017 Julian Garnier
 
 This repository is MIT licensed as well, so the wrapper and the wrapped package share the same
-license terms. Keep the upstream copyright notice: it is reproduced in [LICENSE](https://github.com/shijianjs/ktjs-anime/blob/master/LICENSE) and in the module README.
+license terms. Keep the upstream copyright notice: it is reproduced in [LICENSE](https://github.com/shijianjs/ktjs-anime/blob/main/LICENSE) and in the module README.
 
 The npm dependency is declared as `animejs` exactly as published; this repository does not repackage
 or relicense it.

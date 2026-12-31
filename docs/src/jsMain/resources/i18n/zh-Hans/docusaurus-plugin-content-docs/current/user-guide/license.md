@@ -17,7 +17,7 @@ wrapper 与文档是 MIT，见仓库根目录的 `LICENSE`。
 > Copyright (c) 2017 Julian Garnier
 
 本仓库同样是 MIT 许可，因此 wrapper 与被封装的包许可条款一致。请保留上游版权声明：它已出现在
-[LICENSE](https://github.com/shijianjs/ktjs-anime/blob/master/LICENSE) 与模块 README 中。
+[LICENSE](https://github.com/shijianjs/ktjs-anime/blob/main/LICENSE) 与模块 README 中。
 
 npm 依赖按上游发布的 `animejs` 原样声明；本仓库不重新打包，也不改变其许可。
 

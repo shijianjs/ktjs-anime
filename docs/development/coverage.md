@@ -2,7 +2,7 @@
 
 ## 来源与范围
 
-- 来源：`animejs` 4.5.0（npm），源码克隆 `S:\workspace\github\juliangarnier\anime`
+- 来源：`animejs` 5.1.0（npm），源码克隆 `S:\workspace\github\juliangarnier\anime`
 - 声明文件：`dist/modules/index.d.ts` 及其子模块（`timer`、`animation`、`timeline`、`animatable`、
   `draggable`、`scope`、`events`、`engine`、`easings`、`layout`、`utils`、`svg`、`text`、`waapi`、
   `types`）

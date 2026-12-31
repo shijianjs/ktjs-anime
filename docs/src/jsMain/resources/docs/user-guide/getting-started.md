@@ -15,10 +15,10 @@ kotlin {
     }
     sourceSets {
         jsMain.dependencies {
-            implementation("io.github.shijianjs:ktjs-anime:4.5.0-kt.1")
+            implementation("io.github.shijianjs:ktjs-anime:5.1.0-kt.1")
             // The public API exposes `kotlin-browser`'s `web.*` types, so a consumer must be able to
             // compile against them.
-            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.11.2")
+            implementation("org.jetbrains.kotlin-wrappers:kotlin-browser:2026.12.5")
         }
     }
 }
@@ -28,7 +28,7 @@ Kotlin 2.5.0 or newer; the module emits ESM and targets `es2020`.
 
 ## Register the plugins
 
-anime.js 4 has no plugin registry: everything is a named export of the `animejs` module. Kotlin/JS cannot bind named exports directly, so the wrapper declares the module as one external object (`AnimeNamespace`) and the public functions (`animate`, `createTimeline`, …) delegate to it. Importing `io.github.shijianjs.ktjs.anime.animate` is therefore enough — there is nothing to register.
+anime.js 5 has no plugin registry: everything is a named export of the `animejs` module. Kotlin/JS cannot bind named exports directly, so the wrapper declares the module as one external object (`AnimeNamespace`) and the public functions (`animate`, `createTimeline`, …) delegate to it. Importing `io.github.shijianjs.ktjs.anime.animate` is therefore enough — there is nothing to register.
 
 ```mermaid
 flowchart LR
@@ -66,11 +66,5 @@ Animated properties are set with `property(name, value)` because the upstream `A
 is an index signature; every fixed option (`duration`, `ease`, `loop`, callbacks, …) is a typed
 field of the same object.
 
-## Build and test
-
-```bash
-./gradlew build                     # compile, Detekt, browser tests
-./gradlew :ktjs-anime:jsBrowserTest     # only the wrapper's browser tests
-./gradlew :docs:docusaurusStart     # documentation dev server
-./gradlew pagesSite                 # docs at /, demo at /demo/, Dokka at /api/
-```
+Building this repository, running the tests and refreshing the lock file are covered in
+[Development quick start](../development/quick-start.md).

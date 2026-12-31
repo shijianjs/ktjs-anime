@@ -10,7 +10,7 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 object SiteMenu {
 
     /** the anime.js version this demo is built against; the navbar shows it under the site name. */
-    const val VERSION: String = "4.5.0"
+    const val VERSION: String = "5.1.0"
 
     /** The documentation site; its pages describe the very demo next to it. */
     const val DOCS_URL: String = "https://shijianjs.github.io/ktjs-anime/"

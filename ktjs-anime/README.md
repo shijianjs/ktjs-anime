@@ -1,6 +1,6 @@
 # ktjs-anime (module)
 
-Kotlin/JS wrapper for [`animejs`](https://www.npmjs.com/package/animejs) 4.5.0.
+Kotlin/JS wrapper for [`animejs`](https://www.npmjs.com/package/animejs) 5.1.0.
 
 One npm package, one Gradle module, one Kotlin package
 (`io.github.shijianjs.ktjs.anime`) with sub-packages `core`, `utils` and `easings`.
@@ -9,7 +9,7 @@ One npm package, one Gradle module, one Kotlin package
 
 ```kotlin
 dependencies {
-    implementation("io.github.shijianjs:ktjs-anime:4.5.0-kt.1")
+    implementation("io.github.shijianjs:ktjs-anime:5.1.0-kt.1")
 }
 ```
 

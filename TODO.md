@@ -2,7 +2,7 @@
 
 ## ktjs-anime 上游 API 对齐
 
-把上游 `animejs` 4.5.0-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
+把上游 `animejs` 5.1.0-kt.1 的类型声明逐个落成 Kotlin/JS 声明，并让 demo、文档、
 测试与之一致。
 
 - 总计：23
@@ -34,6 +34,6 @@
 
 ### 注意事项
 
-- 只封装 MIT 授权的 `animejs` 4 动画核心；未覆盖的导出项列在 coverage.md，不假装完成。
+- 只封装 MIT 授权的 `animejs` 5 动画核心；未覆盖的导出项列在 coverage.md，不假装完成。
 - 可选参数用重载而非 `null`：anime.js 的参数对象默认是 `{}`。
 - 有意放宽的类型逐条记在 `technical-decisions.md`，不得悄悄退回 `JsAny`。

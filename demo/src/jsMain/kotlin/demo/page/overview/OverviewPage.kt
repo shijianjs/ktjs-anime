@@ -38,7 +38,7 @@ internal class OverviewPage : DemoPage() {
         overviewTexts.bind(coordinates.heading) { textContent = it.coordinatesHeading }
         overviewTexts.bind(coordinates.hint) { textContent = it.coordinatesNote }
         coordinates.body.append(
-            Row.NAME { add(HtmlTagName.code { ink(); textContent = "implementation(\"io.github.shijianjs:ktjs-anime:4.5.0-kt.1\")" }) },
+            Row.NAME { add(HtmlTagName.code { ink(); textContent = "implementation(\"io.github.shijianjs:ktjs-anime:5.1.0-kt.1\")" }) },
             Row.NAME { add(overviewTexts.bind(HtmlTagName.a { textContent = ""; href = SiteMenu.SOURCE_URL; opensInNewTab() }) { textContent = it.sourceLink }) },
         )
 
