@@ -33,7 +33,7 @@ anime.js 5 没有插件注册表：一切都是 `animejs` 模块的具名导出�
 flowchart LR
     DEP["implementation(ktjs-anime) + kotlin-browser"] --> NS["AnimeNamespace：把模块的具名导出收成一个外部对象"]
     NS --> FN["animate / createTimeline / createTimer / stagger"]
-    FN --> P["animationParams { property("translateX", 240.0); duration; ease }"]
+    FN --> P["animationParams { property('translateX', 240.0); duration; ease }"]
     P --> OUT["返回 JSAnimation / Timeline / Timer 实例"]
 ```
 
