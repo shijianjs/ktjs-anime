@@ -45,6 +45,24 @@ class DemoPageTest {
     }
 
     @RetryingTest(maxAttempts = 2)
+    fun `the easing vaadin select drives the tween`(page: Page) {
+        page.navigate("/#/animation", Page.NavigateOptions().setWaitUntil(WaitUntilState.NETWORKIDLE))
+
+        assertEquals(1, page.locator("vaadin-select").count(), "the picker is a Vaadin select")
+        assertEquals(0, page.locator("anime-easing-picker").count(), "the custom native select is gone")
+
+        page.locator("vaadin-select").click()
+        page.locator("vaadin-select-item")
+            .filter(com.microsoft.playwright.Locator.FilterOptions().setHasText("outBounce"))
+            .click()
+
+        assertEquals("outBounce", page.locator("vaadin-select").evaluate("(el) => el.value"))
+        page.waitForCondition {
+            (page.locator("anime-dot").getAttribute("style") ?: "").contains("transform")
+        }
+    }
+
+    @RetryingTest(maxAttempts = 2)
     fun `the language menu swaps the page copy`(page: Page) {
         page.navigate("/#/overview", Page.NavigateOptions().setWaitUntil(WaitUntilState.NETWORKIDLE))
 

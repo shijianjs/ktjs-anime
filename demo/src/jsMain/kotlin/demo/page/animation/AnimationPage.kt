@@ -18,12 +18,17 @@ import io.github.shijianjs.ktjs.dom.element.invoke
 import io.github.shijianjs.ktjs.dom.i18n.Langs
 import io.github.shijianjs.ktjs.dom.i18n.Translations
 import io.github.shijianjs.ktjs.dom.i18n.invoke
+import io.github.shijianjs.ktjs.vaadin.VaadinTagName
+import io.github.shijianjs.ktjs.vaadin.select.SelectElement
+import io.github.shijianjs.ktjs.vaadin.select.SelectEvents
+import io.github.shijianjs.ktjs.vaadin.select.SelectItemData
+import io.github.shijianjs.ktjs.vaadin.select.SelectVariants
+import io.github.shijianjs.ktjs.vaadin.themablemixin.addTheme
+import js.objects.unsafeJso
 import web.cssom.number
 import web.dom.clickEvent
+import web.events.addEventHandler
 import web.events.addHandler
-import web.html.HTMLElement
-import web.html.HtmlTagName
-import io.github.shijianjs.ktjs.vaadin.VaadinTagName
 
 /**
  * The animation page: both examples on one page, because they are one story — the timeline builds
@@ -48,9 +53,15 @@ internal class AnimationPage : DemoPage() {
 
     private val easingPlay = VaadinTagName.button()
 
-    private val easingLabel: HTMLElement = HtmlTagName.label {}
-
-    private val easingSelect: EasingPicker = EasingPicker.NAME { offer(EASINGS) }
+    private val easingSelect: SelectElement = VaadinTagName.select {
+        value = EASINGS.first()
+        items = EASINGS.map { name ->
+            unsafeJso<SelectItemData> {
+                label = name
+                value = name
+            }
+        }.toTypedArray()
+    }.addTheme(SelectVariants.small, SelectVariants.labelAside)
 
     /** The staggered timeline; built once, restarted by the Play button. */
     private val timeline = createTimeline(timelineParams { autoplay = false }).apply {
@@ -78,7 +89,7 @@ internal class AnimationPage : DemoPage() {
         animationTexts.bind(timelinePlay) { textContent = it.play }
         animationTexts.bind(timelineReset) { textContent = it.reset }
         animationTexts.bind(easingPlay) { textContent = it.play }
-        animationTexts.bind(easingLabel) { textContent = it.easingLabel + ": " }
+        animationTexts.bind(easingSelect) { label = it.easingLabel }
 
         val timelineSection = SectionBlock.NAME { show() }
         animationTexts.bind(timelineSection.heading) { textContent = it.timelineHeading }
@@ -88,7 +99,7 @@ internal class AnimationPage : DemoPage() {
         val easingSection = SectionBlock.NAME { show() }
         animationTexts.bind(easingSection.heading) { textContent = it.easingHeading }
         animationTexts.bind(easingSection.hint) { textContent = it.easingHint }
-        easingSection.body.append(Row.NAME { add(easingLabel, easingSelect, easingPlay) }, easingStage)
+        easingSection.body.append(Row.NAME { add(easingSelect, easingPlay) }, easingStage)
 
         attachDot()
 
@@ -103,8 +114,8 @@ internal class AnimationPage : DemoPage() {
             resetBoxes()
         }
         easingPlay.clickEvent.addHandler { playDot() }
-        // A native `<select>`: the value it reports is exactly the `ease` name anime takes.
-        easingSelect.onChange { playDot() }
+        // The Vaadin select's value is exactly the `ease` name anime takes.
+        easingSelect.addEventHandler(SelectEvents.valueChanged) { playDot() }
         animationTexts {
             val copy = it
             setTitle(copy.title)
