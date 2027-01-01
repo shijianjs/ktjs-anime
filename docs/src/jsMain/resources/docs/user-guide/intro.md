@@ -10,7 +10,7 @@ title: Introduction
 the upstream `.d.ts` files becomes an `external` declaration the compiler checks, with no
 `dynamic` fallback.
 
-The wrapped surface is the animation core of the `animejs` 5 package: `animate()`, `createTimeline()`, `createTimer()`, `stagger()`, the `JSAnimation` / `Timeline` / `Timer` class hierarchy with its typed parameter objects, `anime.utils` (number, target and time helpers) and `anime.easings` (the easing factories plus the `eases` set).
+The wrapped surface is the complete public entry point of `animejs` 5: `animate()`, `createTimeline()`, `createTimer()`, `createAnimatable()`, `createDraggable()`, `createScope()`, `createLayout()`, `onScroll()`, `stagger()`, the `JSAnimation` / `Timeline` / `Timer` / `Animatable` / `Draggable` / `Scope` / `ScrollObserver` / `AutoLayout` / `TextSplitter` / `WAAPIAnimation` classes, and the `utils`, `easings`, `svg`, `text`, `waapi`, `engine` and `globals` namespaces.
 
 ```mermaid
 flowchart LR
@@ -18,10 +18,11 @@ flowchart LR
     NPM --> CLASS["JSAnimation / Timeline / Timer"]
     NPM --> UTILS["anime.utils"]
     NPM --> EAS["anime.easings and eases"]
-    API --> K["io.github.shijianjs.ktjs.anime<br/>with core / utils / easings sub-packages"]
+    API --> K["io.github.shijianjs.ktjs.anime<br/>with core / utils / easings / svg / text / waapi sub-packages"]
     CLASS --> K
     UTILS --> K
     EAS --> K
+    MORE --> K
 ```
 
 ## What is wrapped

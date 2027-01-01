@@ -2,6 +2,8 @@ package io.github.shijianjs.ktjs.anime.core
 
 import io.github.shijianjs.ktjs.anime.easings.Spring
 import js.objects.Record
+import kotlin.js.JsName
+import js.objects.unsafeJso
 import kotlin.js.JsAny
 import kotlin.js.Promise
 
@@ -79,10 +81,20 @@ open external class Timer {
     var reversed: Boolean
 
     /** Resets the timer to its initial state. */
+    @JsName("reset")
     fun reset(softReset: Boolean?): Timer
 
+    /** Resets the timer to its initial state. */
+    @JsName("reset")
+    fun reset(): Timer
+
     /** Initialises the timer, starting it when `autoplay` is enabled. */
+    @JsName("init")
     fun init(internalRender: Boolean?): Timer
+
+    /** Initialises the timer, starting it when `autoplay` is enabled. */
+    @JsName("init")
+    fun init(): Timer
 
     /** Resets the internal time without touching the callbacks. */
     fun resetTime(): Timer
@@ -97,6 +109,11 @@ open external class Timer {
     fun restart(): Timer
 
     /** Seeks to [time] in milliseconds. */
+    @JsName("seek")
+    fun seek(time: Double): Timer
+
+    /** Seeks to [time] in milliseconds. */
+    @JsName("seek")
     fun seek(time: Double, muteCallbacks: JsAny?, internalRender: JsAny?): Timer
 
     /** Reverses the playback direction. */
@@ -118,7 +135,12 @@ open external class Timer {
     open fun revert(): Timer
 
     /** Immediately completes the timer and fires `onComplete`. */
+    @JsName("complete")
     fun complete(muteCallbacks: JsAny?): Timer
+
+    /** Immediately completes the timer and fires `onComplete`. */
+    @JsName("complete")
+    fun complete(): Timer
 
     /** Promise that settles when the timer completes. */
     open fun then(callback: ((Timer) -> Unit)?): Promise<Timer>
@@ -180,10 +202,50 @@ external interface TimerParams {
     var onComplete: ((Timer) -> Unit)?
 }
 
+/** Stagger start value, upstream `number | string`. */
+external interface StaggerStart
+
+/** Wraps a numeric stagger start in milliseconds. */
+fun StaggerStart(value: Double): StaggerStart = value.unsafeCast<StaggerStart>()
+
+/** Wraps a string stagger start such as `"first"`. */
+fun StaggerStart(value: String): StaggerStart = value.unsafeCast<StaggerStart>()
+
+/** A custom index method of `stagger.use`, upstream `{ method(target, i, length): number }["method"]`. */
+typealias StaggerUseMethod = (Target, Double, Double) -> Double
+
+/** `stagger.use`, upstream `string | { method(target, i, length): number }["method"]`. */
+external interface StaggerUse
+
+/** Uses a named stagger index method such as `"index"` or `"distance"`. */
+fun StaggerUse(name: String): StaggerUse = name.unsafeCast<StaggerUse>()
+
+/** Uses a custom stagger index method. */
+fun StaggerUse(method: StaggerUseMethod): StaggerUse = method.unsafeCast<StaggerUse>()
+
+/** `stagger.jitter`, upstream `number | [number, number]`. */
+external interface StaggerJitter
+
+/** Wraps a uniform jitter amplitude. */
+fun StaggerJitter(amount: Double): StaggerJitter = amount.unsafeCast<StaggerJitter>()
+
+/** Wraps a `[from, to]` ramp of jitter offsets. */
+fun StaggerJitter(from: Double, to: Double): StaggerJitter =
+    arrayOf(from, to).unsafeCast<StaggerJitter>()
+
+/** `stagger.seed`, upstream `boolean | number`. */
+external interface StaggerSeed
+
+/** Wraps a boolean seed (`true` seeds with `0`, `false` uses `Math.random`). */
+fun StaggerSeed(enabled: Boolean): StaggerSeed = enabled.unsafeCast<StaggerSeed>()
+
+/** Wraps a numeric random seed. */
+fun StaggerSeed(seed: Double): StaggerSeed = seed.unsafeCast<StaggerSeed>()
+
 /** `stagger` options, upstream `StaggerParams`. */
 external interface StaggerParams {
     /** Stagger start value in milliseconds. */
-    var start: JsAny?
+    var start: StaggerStart?
 
     /** Where the stagger starts from. */
     var from: StaggerFrom?
@@ -197,8 +259,8 @@ external interface StaggerParams {
     /** Axis used with [grid], `"x"`, `"y"` or `"z"`. */
     var axis: String?
 
-    /** Custom method returning the index of each target. */
-    var use: JsAny?
+    /** Custom method or named strategy returning the index of each target. */
+    var use: StaggerUse?
 
     /** Total stagger time in milliseconds. */
     var total: Double?
@@ -209,12 +271,15 @@ external interface StaggerParams {
     /** Modifies each computed stagger value. */
     var modifier: ((Double) -> JsAny)?
 
-    /** Uniform random noise added to each stagger value. */
-    var jitter: JsAny?
+    /** Uniform random noise or a `[from, to]` ramp added to each stagger value. */
+    var jitter: StaggerJitter?
 
     /** Seed of the random generator, `true` seeds with `0`. */
-    var seed: JsAny?
+    var seed: StaggerSeed?
 }
 
 /** A `Record<String, Number>` of timeline labels. */
 typealias TimelineLabels = Record<String, Double>
+
+/** Builds a [StaggerParams] object. */
+fun staggerParams(build: StaggerParams.() -> Unit): StaggerParams = unsafeJso(build)

@@ -22,8 +22,17 @@ fun TweenParamValue(value: (Target?, Double?, Array<Target>?) -> JsAny): TweenPa
 /** Wraps an easing value as a [TweenParamValue]. */
 fun TweenParamValue(value: EasingParam): TweenParamValue = value.unsafeCast<TweenParamValue>()
 
+/** Wraps a boolean as a [TweenParamValue]. */
+fun TweenParamValue(value: Boolean): TweenParamValue = value.unsafeCast<TweenParamValue>()
+
+/** Wraps a per-target [FunctionValue] as a [TweenParamValue]. */
+fun TweenParamValue(value: FunctionValue): TweenParamValue = value.unsafeCast<TweenParamValue>()
+
+/** Wraps a [TweakRegister] as a [TweenParamValue]. */
+fun TweenParamValue(value: TweakRegister): TweenParamValue = value.unsafeCast<TweenParamValue>()
+
 /**
- * Parameters of [animate], upstream
+ * Parameters of `animate`, upstream
  * `AnimationParams = Record<string, TweenOptions | …> & TimerOptions & AnimationOptions & …`.
  *
  * The upstream type is an index signature, so every animated property (`translateX`, `opacity`,
@@ -40,10 +49,10 @@ external interface AnimationParams : TimerParams {
     var composition: String?
 
     /** Modifies every animated value before it is applied. */
-    var modifier: ((Double) -> JsAny)?
+    var modifier: TweenModifier?
 
     /** Keyframes, either percentage based or duration based. */
-    var keyframes: JsAny?
+    var keyframes: Keyframes?
 
     /** Called on every render of the animation. */
     var onRender: ((JSAnimation) -> Unit)?
@@ -61,7 +70,7 @@ external interface TweenKeyValue {
     var ease: EasingParam?
 
     /** Modifier of the tweened value. */
-    var modifier: ((Double) -> JsAny)?
+    var modifier: TweenModifier?
 
     /** Composition mode of the tween. */
     var composition: String?
@@ -73,7 +82,8 @@ external interface TweenKeyValue {
     var to: TweenParamValue?
 
     /** Start and end value of the tween. */
-    var fromTo: JsAny?
+    @JsName("fromTo")
+    var toPair: TweenPropValue?
 }
 
 /** Builds a [TweenKeyValue] object. */
@@ -124,6 +134,6 @@ external class JSAnimation : Timer {
     fun then(callback: ((JSAnimation) -> Unit)?): Promise<JSAnimation>
 }
 
-private fun putProperty(target: JsAny, name: String, value: JsAny) {
+internal fun putProperty(target: JsAny, name: String, value: JsAny) {
     Reflect.set(target, name, value)
 }

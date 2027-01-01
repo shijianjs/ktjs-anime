@@ -73,7 +73,13 @@ fun EasingParam(name: String): EasingParam = name.unsafeCast<EasingParam>()
 /** Wraps a Kotlin function as an easing function, upstream `EasingFunction = (time) => number`. */
 fun EasingParam(function: (Double) -> Double): EasingParam = function.unsafeCast<EasingParam>()
 
-/** Wraps a [Spring] as an easing value. */
+/** Wraps a per-target [FunctionValue] as an easing value. */
+fun EasingParam(function: FunctionValue): EasingParam = function.unsafeCast<EasingParam>()
+
+/** Wraps a [TweakRegister] as an easing value. */
+fun EasingParam(register: TweakRegister): EasingParam = register.unsafeCast<EasingParam>()
+
+/** Wraps a `Spring` as an easing value. */
 fun EasingParam(spring: io.github.shijianjs.ktjs.anime.easings.Spring): EasingParam =
     spring.unsafeCast<EasingParam>()
 
@@ -91,6 +97,9 @@ fun StaggerValue(value: String): StaggerValue = value.unsafeCast<StaggerValue>()
 
 /** Wraps a `[from, to]` range as a [StaggerValue]. */
 fun StaggerValue(range: List<Double>): StaggerValue = range.unsafeCast<StaggerValue>()
+
+/** Wraps a `[from, to]` string range as a [StaggerValue]. */
+fun StaggerValue(range: List<String>): StaggerValue = range.unsafeCast<StaggerValue>()
 
 /** Wraps a plain number as a [StaggerFrom]. */
 fun StaggerFrom(index: Double): StaggerFrom = index.unsafeCast<StaggerFrom>()

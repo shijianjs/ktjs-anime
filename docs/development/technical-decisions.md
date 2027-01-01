@@ -45,14 +45,18 @@ each have one factory per upstream branch. No field widens to `Any` for convenie
 
 ## 7. Deliberately loose types
 
+Keyframes, `stagger.use` / `jitter` / `seed`, and `utils.snap` / `get` / `set` have since been
+narrowed to typed unions with same-name factories and overloads. What remains loose is only where
+upstream is generic or mixes an object with an unrelated value:
+
 | Member | Kotlin type | Reason |
 | --- | --- | --- |
-| `AnimationParams.keyframes` | `JsAny` | upstream is `PercentageKeyframes \| DurationKeyframes`; two different record shapes |
-| `AnimationParams.modifier`, `StaggerParams.modifier`, `DefaultsParams.modifier` | `(Double) -> JsAny` | upstream returns `number \| string` |
-| `TimerParams.loop`, `autoplay` | `JsAny` | upstream mixes `boolean \| number` with `ScrollObserver` |
-| `StaggerParams.use`, `jitter`, `seed` | `JsAny` | upstream is `string \| function`, `number \| [number, number]`, `boolean \| number` |
-| `utils.randomPick`, `utils.shuffle`, `utils.get`, `utils.remove` | `JsAny` / `Array<JsAny>` | upstream is generic over the item type |
-| `Timer.seek`, `complete` optional flags | `JsAny?` | upstream is `boolean \| number` |
+| `AnimationParams.modifier`, `StaggerParams.modifier`, `DefaultsParams.modifier` | `TweenModifier = (Double) -> JsAny` | upstream returns `number \| string` |
+| `TimerParams.loop`, `autoplay`, `DefaultsParams.autoplay` | `JsAny` | upstream mixes `boolean \| number` with `ScrollObserver` |
+| `TimerParams.duration`, `delay`, `TweenKeyValue.duration`, `delay` | `TweenParamValue` | opaque union with factories for `Double`, `String`, `Boolean`, `FunctionValue`, `EasingParam`, `TweakRegister` |
+| `DraggableParams.container` / `snap` / `cursor` / `dragThreshold` | `JsAny` | upstream accepts a value, an array, a params object or a callback; `draggableParams` has typed helpers for the object branches |
+| `ScrollObserverParams.enter` / `leave` / `axis` | `JsAny` | upstream accepts thresholds, param objects, callbacks or plain values; `scrollThresholdParam`, `ScrollThresholdValue`, `ScrollObserverParams.axis(...)` cover the typed branches |
+| `utils.randomPick`, `utils.shuffle`, `utils.get` (string overload), `utils.remove` | `JsAny` / `Array<JsAny>` | upstream is generic over the item type and DOM/JS target kinds |
 
 Every row is a boundary of the upstream `any`/union, not a shortcut: shrinking one of them means
 adding the corresponding declared union.
@@ -90,3 +94,20 @@ Docusaurus resolves a translated doc by its **doc id**, so
 `i18n/zh-Hans/docusaurus-plugin-content-docs/current/user-guide/api-overview.md` is the only correct
 location for `user-guide/api-overview`. An extra `docs/` segment silently falls back to the English
 document, which is why the docs generator strips it.
+
+
+## 13. Callable JS function objects are external interfaces with `invoke` extensions
+
+`AnimatableProperty` (the generated setter/getter of `createAnimatable`) and `SeededRandom` (from
+`utils.createSeededRandom`) are *JavaScript functions*, not objects with a method named `invoke`.
+Declaring `operator fun invoke(...)` as a member of an external interface makes Kotlin/JS emit
+`fn.invoke(args)`, which throws at runtime. Instead they are declared as opaque `external interface`s
+with `operator fun ...invoke(...)` **extension** functions that call the function object through a
+one-line `js("(fn, args) => fn(...args)")` shim, passing only the arguments supplied.
+
+## 14. `adapters/three` is out of scope
+
+`animejs/adapters/three` is not exported by `animejs`'s main `index.d.ts`, and its declarations
+import types from the separate `three` npm package. Wrapping it would add an unrelated 3D runtime
+dependency to a Kotlin/JS animation wrapper, so it is recorded in `TODO.md` and `coverage.md` as
+explicitly not done rather than left as an unfinished item.

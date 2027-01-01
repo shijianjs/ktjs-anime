@@ -9,7 +9,7 @@ title: 简介
 `ktjs-anime` 是 [anime.js](https://github.com/juliangarnier/anime) 生态里 `animejs` 5.1.0 的 Kotlin/JS wrapper：上游
 `.d.ts` 里的每个类型和成员都落成可被编译器检查的 `external` 声明，不靠 `dynamic` 兜底。
 
-封装范围是 `animejs` 5 的动画核心：`animate()`、`createTimeline()`、`createTimer()`、`stagger()`、`JSAnimation` / `Timeline` / `Timer` 类层次及其带类型的参数对象、`anime.utils`（数字、目标与时间工具）、`anime.easings`（缓动工厂与 `eases` 缓动集合）。
+封装范围是 `animejs` 5 的完整公开入口：`animate()`、`createTimeline()`、`createTimer()`、`createAnimatable()`、`createDraggable()`、`createScope()`、`createLayout()`、`onScroll()`、`stagger()`，`JSAnimation` / `Timeline` / `Timer` / `Animatable` / `Draggable` / `Scope` / `ScrollObserver` / `AutoLayout` / `TextSplitter` / `WAAPIAnimation` 类，以及 `utils`、`easings`、`svg`、`text`、`waapi`、`engine`、`globals` 命名空间。
 
 ```mermaid
 flowchart LR
@@ -17,10 +17,12 @@ flowchart LR
     NPM --> CLASS["JSAnimation / Timeline / Timer"]
     NPM --> UTILS["anime.utils"]
     NPM --> EAS["anime.easings 与 eases"]
-    API --> K["io.github.shijianjs.ktjs.anime<br/>含 core / utils / easings 子包"]
+    NPM --> MORE["createAnimatable / createDraggable / createScope<br/>onScroll / createLayout / svg / text / waapi / engine"]
+    API --> K["io.github.shijianjs.ktjs.anime<br/>含 core / utils / easings / svg / text / waapi 子包"]
     CLASS --> K
     UTILS --> K
     EAS --> K
+    MORE --> K
 ```
 
 ## 封装了哪些包
